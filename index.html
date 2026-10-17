@@ -936,12 +936,21 @@
                         formStatus.classList.remove('hidden');
                         form.reset();
                     } else {
-                        const result = await response.json();
-                        throw new Error(result.error || 'Submission failed');
+                        const result = await response.json().catch(() => ({}));
+                        const reason = result.error || (result.errors && result.errors.map(x => x.message).join(', ')) || ('Error ' + response.status);
+                        throw new Error(reason);
                     }
                 } catch (error) {
                     formStatus.className = "p-4 rounded-xl text-sm font-bold text-center bg-rose-100 border border-rose-300 text-rose-800";
-                    formStatus.textContent = "There was an error sending your message. Please try again or email directly.";
+                    const body = 'Name: ' + data.get('name') + '\nPhone: ' + data.get('phone') + '\nEmail: ' + data.get('email') + '\n\n' + data.get('message');
+                    const mailHref = 'mailto:iamayanlakhani2012@gmail.com?subject=' + encodeURIComponent('New Website Contact Form Submission - Ayan Lakhani') + '&body=' + encodeURIComponent(body);
+                    formStatus.textContent = "There was an error sending your message (" + error.message + "). Please try again or ";
+                    const mailLink = document.createElement('a');
+                    mailLink.href = mailHref;
+                    mailLink.className = 'underline';
+                    mailLink.textContent = 'click here to email directly';
+                    formStatus.appendChild(mailLink);
+                    formStatus.appendChild(document.createTextNode('.'));
                     formStatus.classList.remove('hidden');
                 } finally {
                     submitBtn.disabled = false;
