@@ -1,333 +1,178 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="Ayan Lakhani — IT Student, AI Enthusiast and Digital Creator.">
-<title>Ayan Lakhani | Official Portfolio</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Ayan Lakhani — student, digital creator and technology enthusiast exploring AI, web development and creative projects.">
+<title>Ayan Lakhani — Digital Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e21d2d;--red2:#ff5362;--bg:#080808;--panel:#121212;--line:#292929;--muted:#aaa}
+:root{--bg:#090909;--panel:#111;--panel2:#171717;--red:#ed2939;--red2:#ff5361;--white:#f7f7f7;--muted:#a3a3a3;--line:#292929;--max:1160px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:white;line-height:1.7}
-a{text-decoration:none;color:inherit}
-button,input,textarea,select{font:inherit}
-.wrap{width:min(1160px,90%);margin:auto}
-header{position:sticky;top:0;z-index:100;background:#080808ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
-nav{height:76px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:22px;font-weight:900;letter-spacing:-1px}
-.brand span{color:var(--red2)}
-.links{display:flex;align-items:center;gap:24px}
-.links a{font-size:13px;color:#ccc;transition:.2s}
-.links a:hover,.links a.active{color:var(--red2)}
-.menu{display:none;background:none;border:0;color:white;font-size:23px;cursor:pointer}
-section{padding:85px 0}
-.hero{min-height:650px;display:flex;align-items:center;padding:75px 0;background:radial-gradient(ellipse at 85% 30%,#e21d2d27,transparent 40%),radial-gradient(ellipse at 5% 90%,#e21d2d12,transparent 35%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
-.eyebrow{display:inline-block;padding:7px 13px;border:1px solid #e21d2d70;background:#e21d2d18;border-radius:30px;color:#ff929b;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-h1{font-size:clamp(42px,5.5vw,68px);line-height:1.1;letter-spacing:-2.5px;margin:22px 0}
-.red{color:var(--red2)}
-.lead{color:#bbb;font-size:15px;max-width:610px;line-height:1.9}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:9px;background:var(--red);border:1px solid var(--red);color:white;font-weight:800;font-size:13px;cursor:pointer;transition:.25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #e21d2d45}
-.btn.ghost{background:transparent;border-color:#555}
-.media{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:center}
-.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:19px;border:1px solid #663039;box-shadow:0 20px 60px #e21d2d25;background:#171717}
-.video-box{overflow:hidden;border:1px solid #493035;border-radius:19px;background:#111;box-shadow:0 20px 60px #0008}
-.video-box video{width:100%;height:390px;object-fit:cover;display:block;background:#000}
-.video-caption{padding:13px}
-.video-caption h3{font-size:14px}
-.video-caption p{font-size:11px;color:#999;margin-top:4px}
-.stats{padding:28px 0;background:#111;border-block:1px solid var(--line)}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center}
-.stat strong{display:block;font-size:30px;color:var(--red2)}
-.stat span{font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:1px}
-.dark{background:#0e0e0e}
-.heading{text-align:center;margin:0 auto 42px}
-.heading>span{color:var(--red2);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
-.heading h2{font-size:clamp(30px,4vw,43px);margin:8px 0}
-.heading p{color:var(--muted);font-size:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid var(--line);border-radius:17px;padding:26px;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 15px 40px #e21d2d17}
-.ico{width:47px;height:47px;display:grid;place-items:center;background:#e21d2d20;color:var(--red2);border-radius:13px;font-size:20px;margin-bottom:17px}
-.card h3{font-size:17px;margin-bottom:9px}
-.card p{font-size:13px;color:#aaa;line-height:1.85}
-.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}
-.about-photo{width:100%;max-width:330px;display:block;margin:auto;border-radius:20px;border:1px solid #54272d}
-.about-video{width:100%;max-height:450px;object-fit:contain;background:#000;border-radius:16px;margin-top:20px}
-.timeline{border-left:2px solid #642630;padding-left:24px;margin-left:8px}
-.timeline-item{position:relative;padding-bottom:26px}
-.timeline-item:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 5px #e21d2d20}
-.timeline small{color:var(--red2);font-weight:800}
-.timeline h3{margin:5px 0}
-.timeline p{color:#aaa;font-size:13px}
-.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
-.tags span{font-size:11px;color:#ccc;border:1px solid #383838;border-radius:30px;padding:7px 12px;background:#151515}
-.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
-.contact-card{background:#131313;border:1px solid var(--line);padding:27px;border-radius:17px}
-.contact-card p{font-size:13px;color:#aaa}
-.contact-line{padding:16px 0;border-bottom:1px solid #292929}
-.contact-line small{display:block;color:#888}
-.contact-line b{font-size:13px;overflow-wrap:anywhere}
-label{display:block;font-size:12px;color:#ccc;margin:0 0 7px}
-input,textarea,select{width:100%;padding:13px;background:#090909;border:1px solid #333;border-radius:9px;color:white;margin-bottom:15px;font-size:13px}
-select option{background:#111}
-textarea{min-height:125px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:1px solid var(--red);border-color:var(--red)}
-#form-status{font-size:12px;color:#ff929b;margin-top:12px}
-footer{border-top:1px solid var(--line);background:#050505;padding:30px 0}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer p{font-size:12px;color:#777}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:850px){
- .hero-grid{grid-template-columns:1fr;text-align:center}
- .lead{margin:auto}.actions{justify-content:center}
- .media{max-width:600px;margin:25px auto 0}
- .grid3{grid-template-columns:1fr 1fr}
- .about-grid{grid-template-columns:1fr}
- .contact{grid-template-columns:1fr}
- .links{display:none;position:absolute;top:76px;left:0;right:0;background:#101010;padding:22px;flex-direction:column;border-bottom:1px solid #333}
- .links.open{display:flex}.menu{display:block}
-}
-@media(max-width:580px){
- section{padding:65px 0}
- .grid3,.grid2{grid-template-columns:1fr}
- .stats-grid{grid-template-columns:1fr 1fr}
- .media{grid-template-columns:1fr 1fr;gap:9px}
- .video-box video{height:300px}
- h1{letter-spacing:-1.5px}
-}
-@media(max-width:380px){
- .media{grid-template-columns:1fr}
- .portrait{max-width:260px}
- .video-box video{height:380px}
-}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--white);line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.12;background-image:radial-gradient(#fff 0.6px,transparent .6px);background-size:24px 24px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(var(--max),90%);margin:auto}
+header{position:fixed;top:0;left:0;width:100%;z-index:50;background:#090909c9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 22px "Space Grotesk";letter-spacing:-1.1px}
+.logo span{color:var(--red2)}
+.navlinks{display:flex;gap:30px;align-items:center}
+.navlinks a{font-size:13px;color:#c7c7c7;transition:.25s}
+.navlinks a:hover{color:var(--red2)}
+.nav-cta{padding:10px 16px;border:1px solid #5b252b;border-radius:8px;color:white!important}
+.menu{display:none;background:none;border:0;color:white;font-size:24px}
+.hero{min-height:760px;display:grid;align-items:center;padding:140px 0 90px;position:relative;isolation:isolate}
+.glow{position:absolute;width:470px;height:470px;border-radius:50%;filter:blur(100px);opacity:.19;z-index:-1;animation:float 9s ease-in-out infinite alternate}
+.glow.one{background:#e51f36;right:-120px;top:100px}
+.glow.two{background:#9b1425;left:-240px;bottom:-180px;animation-delay:-4s}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}
+.kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #733039;background:#e21d2d13;padding:8px 13px;border-radius:50px;color:#ff9ca5;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff5361;box-shadow:0 0 13px #ff5361;animation:pulse 1.8s infinite}
+h1,h2,h3,.logo{font-family:"Space Grotesk",sans-serif}
+h1{font-size:clamp(48px,7vw,82px);line-height:1.02;letter-spacing:-4px;margin:25px 0 20px}
+.gradient{background:linear-gradient(100deg,#fff 5%,#ff7782 48%,#e21d2d 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{max-width:620px;color:#b8b8b8;font-size:16px;line-height:1.9}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:9px;background:var(--red);border:1px solid var(--red);font-weight:800;font-size:13px;transition:.25s;box-shadow:0 8px 28px #ed293926}
+.btn:hover{transform:translateY(-4px);box-shadow:0 13px 35px #ed29394a}
+.btn.outline{background:transparent;border-color:#555;box-shadow:none}
+.btn.outline:hover{border-color:var(--red2);color:#ff929b}
+.hero-art{min-height:390px;display:grid;place-items:center;position:relative}
+.orbit{width:min(350px,75vw);aspect-ratio:1;border:1px solid #ffffff21;border-radius:50%;display:grid;place-items:center;position:relative;animation:spin 28s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ed29394c;border-radius:50%;inset:28px}
+.orbit:after{inset:58px;border-color:#ffffff1c}
+.orbit-core{width:190px;height:190px;border-radius:32%;transform:rotate(-8deg);display:grid;place-items:center;background:linear-gradient(145deg,#2b1115,#101010 65%);border:1px solid #9e303b;box-shadow:0 0 75px #ed293933,inset 0 0 35px #ed29391c;animation:counter 28s linear infinite}
+.orbit-core span{font:700 76px "Space Grotesk";letter-spacing:-8px;color:#fff;text-shadow:0 0 35px #ed2939}
+.orbit-tag{position:absolute;z-index:2;padding:9px 13px;border:1px solid #393939;background:#111;border-radius:8px;font-size:11px;color:#ddd;box-shadow:0 8px 25px #0009;animation:float 4s ease-in-out infinite alternate}
+.tag-a{top:18%;left:0}.tag-b{right:-4%;top:36%;animation-delay:-1.4s}.tag-c{bottom:13%;left:10%;animation-delay:-2.5s}
+.scroll-note{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:2px;color:#777;text-transform:uppercase}
+.section{padding:105px 0}
+.section.dark{background:linear-gradient(180deg,#0e0e0e,#0b0b0b)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--red2);font-weight:800;text-transform:uppercase}
+.section-head h2{font-size:clamp(32px,5vw,48px);letter-spacing:-1.8px;margin:9px 0}
+.section-head p{font-size:14px;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}
+.about-mark{min-height:330px;border-radius:20px;border:1px solid #642932;background:radial-gradient(circle at 50% 40%,#7e1825 0,#281015 34%,#111 72%);display:grid;place-items:center;position:relative;overflow:hidden}
+.about-mark:before,.about-mark:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff24;border-radius:50%;animation:spin 30s linear infinite}
+.about-mark:after{width:210px;height:210px;animation-direction:reverse}
+.about-mark strong{font:700 90px "Space Grotesk";letter-spacing:-10px;z-index:1;text-shadow:0 0 35px #ff5361}
+.about-copy h3{font-size:27px;margin-bottom:14px}
+.about-copy p{font-size:14px;color:#aaa;line-height:1.95}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.pills span{border:1px solid #363636;background:#141414;color:#ccc;border-radius:50px;padding:8px 12px;font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:27px;border:1px solid #2a2a2a;border-radius:16px;background:linear-gradient(145deg,#171717,#101010);transition:.3s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ed29390d,transparent 45%);opacity:0;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:#92313b;box-shadow:0 18px 45px #0008}
+.card:hover:before{opacity:1}
+.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#ed29391c;color:#ff7782;font-size:21px;margin-bottom:18px}
+.card h3{font-size:18px;margin-bottom:9px;position:relative}
+.card p{font-size:13px;color:#a7a7a7;line-height:1.85;position:relative}
+.project-card{min-height:230px;display:flex;flex-direction:column}
+.project-type{color:#ff7782;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:15px}
+.project-card h3{font-size:21px}
+.project-card p{margin-top:8px}
+.project-link{margin-top:auto;padding-top:22px;color:#ff929b;font-size:12px;font-weight:700}
+.quote-band{border-block:1px solid #3c2226;background:linear-gradient(100deg,#1a0d10,#100d0e 55%,#1a0d10);padding:42px 0;text-align:center}
+.quote-band p{font:600 clamp(20px,3vw,30px) "Space Grotesk";letter-spacing:-.5px}
+.quote-band span{color:var(--red2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact-panel{border:1px solid #2d2d2d;background:#131313;border-radius:17px;padding:30px}
+.contact-panel h3{font-size:22px;margin-bottom:12px}
+.contact-panel p{color:#aaa;font-size:13px}
+.contact-item{padding:17px 0;border-bottom:1px solid #2a2a2a}
+.contact-item small{display:block;color:#888;font-size:11px}
+.contact-item a{font-size:14px;overflow-wrap:anywhere}
+.contact-item a:hover{color:#ff929b}
+footer{border-top:1px solid #252525;padding:27px 0;background:#070707}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer p{font-size:11px;color:#777}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
+@keyframes float{to{transform:translateY(-15px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes counter{to{transform:rotate(-368deg)}}
+@media(max-width:850px){.hero{min-height:auto}.hero-grid{grid-template-columns:1fr;text-align:center}.intro{margin:auto}.actions{justify-content:center}.hero-art{min-height:340px;margin-top:20px}.about-grid{grid-template-columns:1fr}.about-mark{max-width:470px;width:100%;margin:auto}.cards{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:24px;background:#101010;border-bottom:1px solid #333;flex-direction:column}.navlinks.open{display:flex}.menu{display:block}}
+@media(max-width:580px){.section{padding:75px 0}.cards,.contact-grid{grid-template-columns:1fr}.hero{padding-top:125px}.hero-art{min-height:290px}.orbit{width:270px}.orbit-core{width:145px;height:145px}.orbit-core span{font-size:60px}.tag-a{left:-2%}.tag-b{right:-3%}.about-mark{min-height:270px}h1{letter-spacing:-2.5px}.scroll-note{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
-
-<header>
-<nav class="wrap">
-<a class="brand" href="#home">AYAN <span>LAKHANI.</span></a>
-<div class="links" id="navLinks">
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#services">Services</a>
-<a href="#portfolio">Portfolio</a>
-<a href="#contact">Contact</a>
+<header><nav class="wrap">
+<a class="logo" href="#home">AYAN<span>.</span></a>
+<div class="navlinks" id="navlinks">
+<a href="#home">Home</a><a href="#about">About</a><a href="#skills">What I Explore</a><a href="#projects">Projects</a><a class="nav-cta" href="#contact">Let's Connect ↗</a>
 </div>
-<button class="menu" id="menuBtn" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-</nav>
-</header>
-
+<button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</nav></header>
 <main>
-
 <section class="hero" id="home">
+<div class="glow one"></div><div class="glow two"></div>
 <div class="wrap hero-grid">
 <div class="reveal">
-<span class="eyebrow">IT Student · Digital Creator · AI Enthusiast</span>
-<h1>Turning Ideas Into <span class="red">Digital Reality.</span></h1>
-<p class="lead">I'm Ayan Lakhani, an IT student interested in AI Agents Development, web development, graphic designing and modern digital technologies. I enjoy learning through practice and turning creative ideas into digital projects.</p>
-<div class="actions">
-<a class="btn" href="#portfolio">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>
-<a class="btn ghost" href="#contact">Contact Me</a>
+<div class="kicker"><i class="dot"></i> Student · Digital Creator · Tech Enthusiast</div>
+<h1>Ideas into<br><span class="gradient">digital reality.</span></h1>
+<p class="intro">I'm Ayan Lakhani — a curious learner exploring technology, artificial intelligence and digital creativity. I enjoy turning ideas into projects, learning new skills and building something better with every step.</p>
+<div class="actions"><a class="btn" href="#projects">Explore my work <span>↗</span></a><a class="btn outline" href="#about">Discover my journey</a></div>
+</div>
+<div class="hero-art reveal">
+<div class="orbit"><div class="orbit-core"><span>AL</span></div></div>
+<div class="orbit-tag tag-a">✦ AI & Innovation</div><div class="orbit-tag tag-b">⌘ Web & Digital</div><div class="orbit-tag tag-c">◈ Creative Mindset</div>
 </div>
 </div>
-
-<div class="media reveal">
-<img class="portrait" src="assets/ayan-photo.jpg" alt="Ayan Lakhani portrait">
-<div class="video-box">
-<video autoplay muted loop playsinline controls preload="metadata" poster="assets/ayan-photo.jpg">
-<source src="assets/ayan-podcast.mp4" type="video/mp4">
-Your browser does not support this video.
-</video>
-<div class="video-caption"><h3>Ayan Lakhani</h3><p>Podcast & Personal Introduction</p></div>
-</div>
-</div>
-</div>
+<div class="scroll-note">Scroll to explore ↓</div>
 </section>
-
-<div class="stats">
-<div class="wrap stats-grid">
-<div class="stat"><strong>100%</strong><span>Commitment to Learning</span></div>
-<div class="stat"><strong>30+</strong><span>Practice Tasks & Solutions</span></div>
-<div class="stat"><strong>500+</strong><span>Practical Learning Hours*</span></div>
-<div class="stat"><strong>4+</strong><span>Digital Skill Areas</span></div>
-</div>
-</div>
-
-<section class="dark" id="about">
-<div class="wrap">
-<div class="heading reveal">
-<span>About Me</span>
-<h2>Meet <b class="red">Ayan Lakhani</b></h2>
-<p>A curious learner building skills through education, practice and creativity.</p>
-</div>
-
+<section class="section dark" id="about"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">A little about me</div><h2>Curiosity creates <span class="gradient">possibility.</span></h2><p>Learning today. Creating tomorrow.</p></div>
 <div class="about-grid">
-<div class="reveal">
-<img class="about-photo" src="assets/ayan-photo.jpg" alt="Ayan Lakhani">
+<div class="about-mark reveal"><strong>AL</strong></div>
+<div class="about-copy reveal"><h3>Hey, I'm Ayan Lakhani.</h3><p>I'm a student from Pakistan with a strong interest in technology and creative problem-solving. I’m exploring AI agents, web development, graphic design and digital media — building my knowledge through practice, experimentation and continuous learning.</p><p style="margin-top:13px">My mindset is simple: stay curious, keep improving and believe that possibilities grow when you take action.</p><div class="pills"><span>Always Learning</span><span>Creative Thinking</span><span>Technology</span><span>Building Projects</span></div></div>
 </div>
-<div class="reveal">
-<h3 style="font-size:25px;margin-bottom:12px">Learning. Creating. Improving.</h3>
-<p class="lead">I am interested in technology, digital creativity and the possibilities of artificial intelligence. My goal is to keep learning, build useful projects and develop practical skills step by step.</p>
-<div class="tags">
-<span>AI Agents Development</span><span>Web Development</span>
-<span>AI Media Creation</span><span>Graphic Design</span>
-<span>MS Office</span><span>Digital Creativity</span>
+</div></section>
+<section class="section" id="skills"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Areas of interest</div><h2>What I <span class="gradient">explore.</span></h2><p>Skills and fields I’m learning and developing step by step.</p></div>
+<div class="cards">
+<article class="card reveal"><div class="icon">✧</div><h3>AI & Automation</h3><p>Exploring AI tools, agent concepts and smart workflows that can make digital tasks easier.</p></article>
+<article class="card reveal"><div class="icon">⌘</div><h3>Web Development</h3><p>Learning how to create modern, responsive websites and useful online experiences.</p></article>
+<article class="card reveal"><div class="icon">◈</div><h3>Graphic Design</h3><p>Practising visual communication, layouts, branding and digital design concepts.</p></article>
+<article class="card reveal"><div class="icon">▶</div><h3>Digital Media</h3><p>Experimenting with AI-assisted content, video ideas and creative storytelling.</p></article>
+<article class="card reveal"><div class="icon">▤</div><h3>Office & Productivity</h3><p>Building familiarity with documents, presentations, spreadsheets and productivity tools.</p></article>
+<article class="card reveal"><div class="icon">↗</div><h3>Entrepreneurship</h3><p>Learning about business ideas, branding, customer experience and online growth.</p></article>
 </div>
-<h3 style="margin-top:28px">Internship Experience</h3>
-<p class="lead">RoseTech Computer Institute — Internship and practical learning experience.</p>
+</div></section>
+<section class="section dark" id="projects"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Selected work & ideas</div><h2>Things I'm <span class="gradient">building.</span></h2><p>A growing collection of experiments, ideas and learning projects.</p></div>
+<div class="cards">
+<article class="card project-card reveal"><div class="project-type">Personal project</div><h3>My Digital Portfolio</h3><p>A home for my interests, skills, learning journey and future projects — designed to grow with me.</p><a class="project-link" href="#home">You're viewing it ↗</a></article>
+<article class="card project-card reveal"><div class="project-type">Creative content</div><h3>AI Storytelling</h3><p>Exploring short-form storytelling and AI-assisted creative content for digital platforms.</p><span class="project-link">Creative experiments</span></article>
+<article class="card project-card reveal"><div class="project-type">Business initiative</div><h3>Lakhani Collection & Watches</h3><p>Learning about online business, product presentation, branding and customer-focused experiences.</p><span class="project-link">Entrepreneurial learning</span></article>
 </div>
+</div></section>
+<div class="quote-band"><div class="wrap reveal"><p>“Think big. <span>Start small.</span> Keep building.”</p></div></div>
+<section class="section" id="contact"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Get in touch</div><h2>Let's start a <span class="gradient">conversation.</span></h2><p>Have a question, an idea or want to connect? Send me a message.</p></div>
+<div class="contact-grid">
+<div class="contact-panel reveal"><h3>Connect with me</h3><p>For general questions, ideas and conversations about technology or creative projects.</p><div class="contact-item"><small>Email</small><a href="mailto:iamayanlakhani2012@gmail.com">iamayanlakhani2012@gmail.com</a></div><div class="contact-item"><small>GitHub</small><a href="https://github.com/iamayanlakhani2012-spec" target="_blank" rel="noopener noreferrer">github.com/iamayanlakhani2012-spec ↗</a></div><div class="contact-item"><small>Based in</small><span>Pakistan</span></div></div>
+<div class="contact-panel reveal"><h3>Have an idea?</h3><p style="margin-bottom:22px">The easiest way to reach me is by email. Tap below to open your email app.</p><a class="btn" href="mailto:iamayanlakhani2012@gmail.com?subject=Hello%20Ayan">Send me an email ↗</a></div>
 </div>
-
-<div style="margin-top:45px" class="reveal">
-<h3 style="margin-bottom:20px">My Podcast Video</h3>
-<video class="about-video" controls playsinline preload="metadata" poster="assets/ayan-photo.jpg">
-<source src="assets/ayan-podcast.mp4" type="video/mp4">
-Your browser does not support this video.
-</video>
-</div>
-</div>
-</section>
-
-<section id="services">
-<div class="wrap">
-<div class="heading reveal">
-<span>What I Do</span><h2>My <b class="red">Services</b></h2>
-<p>My developing digital skills and creative technology areas.</p>
-</div>
-<div class="grid3">
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-robot"></i></div><h3>AI Agents Development</h3><p>Exploring AI agents, intelligent workflows and automation concepts.</p></article>
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-code"></i></div><h3>Web Development</h3><p>Creating responsive websites, landing pages and personal portfolios.</p></article>
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-photo-film"></i></div><h3>AI Video & Media Creation</h3><p>Developing creative videos, images and digital media using AI tools.</p></article>
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-pen-nib"></i></div><h3>Graphic Designing</h3><p>Exploring visual design, branding and creative digital graphics.</p></article>
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-file-word"></i></div><h3>Office Documentation</h3><p>Working with documents, presentations and spreadsheets.</p></article>
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-video"></i></div><h3>Basic Video Editing</h3><p>Learning video editing and social media content production.</p></article>
-</div>
-</div>
-</section>
-
-<section class="dark" id="portfolio">
-<div class="wrap">
-<div class="heading reveal">
-<span>My Work</span><h2>Projects & <b class="red">Learning</b></h2>
-<p>A selection of my learning activities and creative interests.</p>
-</div>
-<div class="grid3">
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-globe"></i></div><h3>Personal Portfolio</h3><p>This portfolio website, built to present my interests, learning journey and digital skills.</p></article>
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>AI Creative Experiments</h3><p>Exploring AI-assisted image, video and creative content workflows.</p></article>
-<article class="card reveal"><div class="ico"><i class="fa-solid fa-gears"></i></div><h3>Automation Learning</h3><p>Practising automation concepts and exploring ways to make digital tasks more efficient.</p></article>
-</div>
-</div>
-</section>
-
-<section id="contact">
-<div class="wrap">
-<div class="heading reveal">
-<span>Get In Touch</span><h2>Let's <b class="red">Connect</b></h2>
-<p>For project discussions, collaboration or a technology conversation.</p>
-</div>
-
-<div class="contact">
-<div class="contact-card reveal">
-<h3>Contact Details</h3>
-<p style="margin-top:8px">The easiest way to reach me is by email.</p>
-<div class="contact-line"><small>Email</small><b>iamayanlakhani2012@gmail.com</b></div>
-<div class="contact-line"><small>Location</small><b>Pakistan</b></div>
-<a class="btn" style="margin-top:22px" href="mailto:iamayanlakhani2012@gmail.com">Email Ayan <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-
-<div class="contact-card reveal">
-<form id="contact-form" action="https://formsubmit.co/iamayanlakhani2012@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New Portfolio Contact - Ayan Lakhani">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="true">
-
-<label for="name">Your Name</label>
-<input id="name" name="name" required maxlength="100" placeholder="Enter your name">
-
-<label for="email">Email Address</label>
-<input id="email" name="email" type="email" required placeholder="Enter your email">
-
-<label for="service">What are you interested in?</label>
-<select id="service" name="service" required>
-<option value="">Select a service</option>
-<option>AI Agents Development</option>
-<option>Web Development</option>
-<option>AI Video & Media Creation</option>
-<option>Graphic Designing</option>
-<option>Office Documentation</option>
-<option>Other</option>
-</select>
-
-<label for="message">Your Message</label>
-<textarea id="message" name="message" required maxlength="3000" placeholder="Write your message here..."></textarea>
-
-<button class="btn" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
-<p id="form-status" role="status"></p>
-</form>
-</div>
-</div>
-</div>
-</section>
-
+</div></section>
 </main>
-
-<footer>
-<div class="wrap foot">
-<a class="brand" href="#home">AYAN <span>LAKHANI.</span></a>
-<p>© <span id="year"></span> Ayan Lakhani. All rights reserved.</p>
-<a href="mailto:iamayanlakhani2012@gmail.com">Email Me ↗</a>
-</div>
-</footer>
-
+<footer><div class="wrap footer-row"><a class="logo" href="#home">AYAN<span>.</span></a><p>© <span id="year"></span> Ayan Lakhani. Built with curiosity.</p><a href="#home" style="font-size:12px;color:#ff929b">Back to top ↑</a></div></footer>
 <script>
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
-
-menuBtn.addEventListener("click",()=>{
- navLinks.classList.toggle("open");
-});
-
-navLinks.querySelectorAll("a").forEach(link=>{
- link.addEventListener("click",()=>{
-  navLinks.classList.remove("open");
- });
-});
-
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("visible");
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:0.1});
-
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-const form=document.getElementById("contact-form");
-form.addEventListener("submit",()=>{
- const button=form.querySelector("button");
- button.disabled=true;
- button.innerHTML='Sending... <i class="fa-solid fa-spinner fa-spin"></i>';
-});
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰';});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-
 </body>
 </html>
